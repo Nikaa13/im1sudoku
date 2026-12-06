@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="de-CH">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | Nika Arnold</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body class="contact" id="top">
+
+<!-- Header -->
+
+<header class="hero">
+    <div class="wrap hero-inner">
+
+        <nav>
+            <a href="index.html">Sudoku</a>
+            <a href="ueber-mich.html">Über mich</a>
+            <a href="kontakt.html">Kontakt</a>
+        </nav>
+
+        <h1 class="hero-title">
+            SCHREIB<br>
+            MIR
+        </h1>
+
+    </div>
+</header>
+
+<!-- Hauptinhalt -->
+
+<main>
+
+    <section class="contact-content">
+
+        <form id="contact-form">
+
+            <!-- Name -->
+
+            <label for="name">
+                Vorname / Nachname
+            </label>
+
+            <input type="text"
+                   id="name"
+                   name="name"
+                   autocomplete="name"
+                   required>
+
+            <!-- E-Mail -->
+
+            <label for="email">
+                E-Mail Adresse
+            </label>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   autocomplete="email"
+                   required>
+
+            <!-- Mitteilung -->
+
+            <label for="message">
+                Mitteilung
+            </label>
+
+            <textarea id="message"
+                      name="message"
+                      required></textarea>
+
+            <!-- Absenden -->
+
+            <button class="send" type="submit">
+                Absenden
+            </button>
+
+            <p id="form-status" role="status"></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+    <div class="footer-inner">
+
+        <span>© 2026 Nika Arnold · IM1 · FHGR</span>
+
+        <div class="footer-links">
+
+            <button id="toggle-theme" type="button">
+                Light / Dark
+            </button>
+
+            <a href="impressum.html">Impressum</a>
+
+            <a class="back-to-top"
+               href="#top"
+               aria-label="Nach oben">
+                ↑
+            </a>
+
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

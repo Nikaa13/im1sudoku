@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="de-CH">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku | Nika Arnold</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body class="home" id="top">
+
+<!-- Header -->
+
+<header class="hero">
+    <div class="wrap hero-inner">
+
+        <nav>
+            <a href="index.html">Sudoku</a>
+            <a href="ueber-mich.html">Über mich</a>
+            <a href="kontakt.html">Kontakt</a>
+        </nav>
+
+        <!-- Dekoratives Sudoku -->
+
+        <div class="hero-art board"
+             id="preview"
+             aria-hidden="true">
+        </div>
+
+        <h1 class="hero-title">SUDOKU</h1>
+
+    </div>
+</header>
+
+<!-- Hauptinhalt -->
+
+<main>
+
+    <section class="intro">
+        <div class="wrap intro-inner">
+
+            <div class="copy">
+
+                <h2>
+                    Eine Regel.<br>
+                    Eine Lösung.<br>
+                    Kein Zufall.
+                </h2>
+
+                <p>
+                    Sudoku ist ein Zahlenrätsel, bei dem du nicht
+                    rechnen musst. Du brauchst nur genaues Hinsehen,
+                    Logik und ein bisschen Geduld. Das Spielfeld ist
+                    ein Raster aus neun mal neun Feldern, aufgeteilt
+                    in neun Blöcken zu je 3x3. Ein paar Ziffern sind
+                    schon vorgegeben, den Rest ergänzt du selbst.
+                    Dabei gilt nur eine einzige Regel: Jede Ziffer
+                    von 1 bis 9 darf in jeder Zeile, jeder Spalte
+                    und jedem Block genau einmal vorkommen.
+                </p>
+
+            </div>
+
+            <h2 class="turn">YOUR TURN!</h2>
+
+        </div>
+    </section>
+
+    <!-- Interaktives Sudoku -->
+
+    <section class="game">
+        <div class="game-inner">
+
+            <div id="board" class="board"></div>
+
+            <div id="numbers">
+                <button type="button" data-number="1">1</button>
+                <button type="button" data-number="2">2</button>
+                <button type="button" data-number="3">3</button>
+                <button type="button" data-number="4">4</button>
+                <button type="button" data-number="5">5</button>
+                <button type="button" data-number="6">6</button>
+                <button type="button" data-number="7">7</button>
+                <button type="button" data-number="8">8</button>
+                <button type="button" data-number="9">9</button>
+
+                <button type="button" id="eraser"
+                        aria-label="Zahl löschen">
+                    <svg width="30" height="30"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5">
+                        <path d="M7 21 2.5 16.5a2 2 0 0 1 0-2.8L13.7 2.5a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L10.8 21Z"/>
+                        <path d="m7 9 8 8"/>
+                        <path d="M7 21h15"/>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+    <div class="footer-inner">
+
+        <span>© 2026 Nika Arnold · IM1 · FHGR</span>
+
+        <div class="footer-links">
+
+            <button id="toggle-theme" type="button">
+                Light / Dark
+            </button>
+
+            <a href="impressum.html">Impressum</a>
+
+            <a class="back-to-top"
+               href="#top"
+               aria-label="Nach oben">
+                ↑
+            </a>
+
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
