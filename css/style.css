@@ -5,12 +5,11 @@
 
 @font-face {
     font-family: 'Inter';
-    src: url("../fonts/Inter.ttf");
+    src: url('../fonts/Inter.ttf') format('truetype');
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
 }
-
 
 
 /* =========================================
@@ -95,11 +94,16 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
+button:focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 3px;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--ink);
+    background-color: rgba(0, 0, 0, 0.06);
 }
 
 .wrap,
@@ -143,6 +147,17 @@ nav {
     z-index: 3;
 }
 
+nav ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: calc(var(--unit) * 3.6);
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 nav a {
     transition: opacity 0.2s ease;
 }
@@ -166,7 +181,7 @@ nav a:hover {
     line-height: 0.84;
 
     position: absolute;
-    bottom: -0.070em;
+    bottom: -0.060em;
     left: -0.012em;
 
     z-index: 2;
@@ -189,6 +204,28 @@ nav a:hover {
     aspect-ratio: 1;
 }
 
+.hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Sudoku im Light-Mode */
+
+.hero-art .sudoku-dark {
+    display: none;
+}
+
+/* Sudoku im Dark-Mode */
+
+body[data-theme="dark"] .sudoku-light {
+    display: none;
+}
+
+body[data-theme="dark"] .sudoku-dark {
+    display: block;
+}
+
 
 /* Porträt auf der Über-mich-Seite */
 
@@ -203,16 +240,17 @@ nav a:hover {
    9. ALLGEMEINE TEXTBEREICHE
    ========================================= */
 
-.copy {
+.text {
     width: 49.4%;
     max-width: 592px;
 }
 
-.copy p {
+.text p {
     margin-top: calc(var(--unit) * 2.5);
+    text-align: left;
 }
 
-.copy p + p {
+.text p + p {
     margin-top: 1em;
 }
 
@@ -313,7 +351,7 @@ nav a:hover {
     height: calc(var(--unit) * 17.2);
     min-height: 140px;
 
-    resize: vertical;
+    resize: none;
 }
 
 
@@ -675,18 +713,13 @@ footer {
     color: var(--accent);
 }
 
-
-
-/* =========================================
-   20. RESPONSIVE DESIGN – MOBILE
-   ========================================= */
+/* RESPONSIVE DESIGN – MOBILE */
 
 @media (max-width: 700px) {
 
     :root {
         --unit: 1vw;
     }
-
 
     /* ALLGEMEINE EINSTELLUNGEN */
 
@@ -707,35 +740,40 @@ footer {
         line-height: 1.15;
     }
 
-
     /* NAVIGATION */
 
     nav {
         top: 30.5vw;
         left: 0;
-
         width: 100%;
-
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-
-        gap: 0;
 
         font-size: clamp(12px, 4vw, 22px);
         font-weight: 700;
     }
 
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        width: 100%;
+        gap: 0;
+
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav a {
+        white-space: nowrap;
+    }
 
     /* HEADER */
 
     .hero-inner {
         height: 188vw;
-        min-height: 0;
     }
-
-
-    /* Sudoku und Porträt im Header */
 
     .hero-art {
         top: 59.7vw;
@@ -751,64 +789,56 @@ footer {
         object-position: center;
     }
 
-
-    /* GROSSE TITEL */
+    /* GROSSE ÜBERSCHRIFTEN */
 
     .hero-title,
     .turn {
         font-size: 13.7vw;
         font-weight: 900;
-
-        letter-spacing: normal;
         line-height: 0.84;
+        letter-spacing: normal;
 
         left: -0.012em;
-        bottom: -0.055em;
+        bottom: -0.075em;
 
         white-space: nowrap;
     }
 
-
-    /* STARTSEITE – SUDOKU */
+    /* STARTSEITE */
 
     .home .hero-inner {
         height: 188vw;
     }
 
-
-    /* Einführungstext */
-
     .intro-inner {
         min-height: 228vw;
 
         padding-top: 66vw;
-        padding-bottom: 60vw;
+        padding-bottom: 45vw;
     }
 
-    .copy {
+    .text {
         width: 100%;
         max-width: none;
     }
 
-    .copy p {
+    .text p {
         margin-top: 10vw;
-
         font-size: 16px;
         line-height: 1.2;
-
         text-align: left;
     }
 
-
-    /* YOUR TURN! */
+    .text p + p {
+        margin-top: 1em;
+    }
 
     .turn {
         font-size: 13.4vw;
-        bottom: -0.055em;
+        bottom: -0.075em;
     }
 
-
-    /* SPIELBARES SUDOKU */
+    /* INTERAKTIVES SUDOKU */
 
     .game {
         min-height: 217vw;
@@ -825,9 +855,6 @@ footer {
         max-width: none;
     }
 
-
-    /* Sudoku-Raster */
-
     .board {
         border-width: 3px;
     }
@@ -836,24 +863,15 @@ footer {
         font-size: 7.2vw;
     }
 
-
-    /* Dicke vertikale Linien */
-
     .cell:nth-child(9n + 3),
     .cell:nth-child(9n + 6) {
         border-right-width: 3px;
     }
 
-
-    /* Dicke horizontale Linien */
-
     .cell:nth-child(n + 19):nth-child(-n + 27),
     .cell:nth-child(n + 46):nth-child(-n + 54) {
         border-bottom-width: 3px;
     }
-
-
-    /* Zahlen unter dem Sudoku */
 
     #numbers {
         margin-top: 5vw;
@@ -862,16 +880,13 @@ footer {
 
     #numbers button {
         font-size: 7.2vw;
+        min-width: 0;
     }
-
-
-    /* Radiergummi */
 
     #eraser svg {
         width: 75%;
         max-width: 30px;
     }
-
 
     /* ÜBER MICH */
 
@@ -888,23 +903,13 @@ footer {
         padding: 45vw 0;
     }
 
-    .about-content .copy {
+    .about-content .text {
         width: 100%;
     }
 
-    .about-content h2 {
-        font-size: 25px;
-    }
-
-    .about-content .copy p {
-        margin-top: 10vw;
+    .about-content .text p {
         text-align: left;
     }
-
-    .about-content .copy p + p {
-        margin-top: 0;
-    }
-
 
     /* KONTAKT */
 
@@ -916,8 +921,8 @@ footer {
         min-height: 124vw;
 
         display: flex;
-        align-items: center;
         justify-content: center;
+        align-items: center;
 
         padding: 22vw 0;
     }
@@ -925,7 +930,6 @@ footer {
     .contact-content form {
         width: 82%;
         max-width: none;
-
         gap: 3px;
     }
 
@@ -933,9 +937,6 @@ footer {
         font-size: 16px;
         font-weight: 700;
     }
-
-
-    /* Eingabefelder */
 
     .contact-content input,
     .contact-content textarea {
@@ -954,14 +955,13 @@ footer {
     .contact-content textarea {
         height: 36vw;
         min-height: 140px;
+        resize: none;
     }
 
-
-    /* Absenden-Button */
-
     .send {
+        align-self: flex-end;
+
         width: 38.5%;
-        min-width: 0;
         min-height: 30px;
 
         padding: 5px 10px;
@@ -970,18 +970,15 @@ footer {
         border-radius: 10px;
     }
 
-
     /* IMPRESSUM */
 
     .legal .hero-inner {
         height: 107.5vw;
-        min-height: 0;
     }
 
     .legal .hero-title {
         font-size: 13.4vw;
-        letter-spacing: normal;
-        bottom: -0.055em;
+        bottom: -0.075em;
     }
 
     .legal-content {
@@ -995,9 +992,7 @@ footer {
 
     .legal-content h2 {
         font-size: 25px;
-        font-weight: 900;
         line-height: 1.15;
-
         overflow-wrap: anywhere;
     }
 
@@ -1009,64 +1004,50 @@ footer {
         text-align: left;
     }
 
-    .legal-content p + p {
-        margin-top: 0;
-    }
-
     .legal-content section + section {
         margin-top: 12vw;
     }
-
 
     /* FOOTER */
 
     .footer-inner {
         position: relative;
 
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
+        display: grid;
+        grid-template-columns: max-content;
+        align-content: center;
 
         min-height: 33vw;
-
         padding: 8vw 0;
-
-        gap: 7vw;
+        gap: 6vw;
 
         font-size: clamp(11px, 3.8vw, 20px);
         font-weight: 700;
     }
 
-
-    /* Copyright nach unten verschieben */
-
     .footer-inner > span {
-        order: 2;
+        grid-row: 2;
+        max-width: none;
     }
 
-
-    /* Light / Dark und Impressum */
-
     .footer-links {
-        order: 1;
+        grid-row: 1;
 
         display: flex;
         justify-content: space-between;
         align-items: center;
 
-        width: 81%;
-
+        width: 100%;
         gap: 0;
-        flex-wrap: nowrap;
     }
 
-
-    /* Pfeil rechts positionieren */
+    #toggle-theme,
+    .footer-links a {
+        white-space: nowrap;
+    }
 
     .back-to-top {
         position: absolute;
-
         right: 0;
         top: 50%;
 
@@ -1074,48 +1055,10 @@ footer {
 
         width: auto;
         height: auto;
-
         font-size: 24px;
     }
 
     .footer-links .back-to-top:hover {
         transform: translateY(-50%) scale(1.05);
     }
-
-}
-
-
-
-/* =========================================
-   21. REDUZIERTE ANIMATIONEN
-   ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    * {
-        transition: none;
-    }
-
-}
-
-/* Hover-Effekt für Header und Footer */
-
-nav a,
-.footer-links a,
-#toggle-theme {
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-nav a:hover,
-.footer-links a:hover,
-#toggle-theme:hover {
-    transform: scale(1.05);
-    color: inherit;
-    text-decoration: none;
-    opacity: 1;
 }

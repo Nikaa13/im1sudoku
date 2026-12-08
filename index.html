@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="de">
 
 <head>
     <meta charset="UTF-8">
@@ -13,37 +13,50 @@
 
 <body class="home" id="top">
 
-<!-- Header -->
+
+
+<!-- HEADER -->
 
 <header class="hero">
     <div class="wrap hero-inner">
 
+        <!-- NAVIGATION -->
         <nav>
-            <a href="index.html">Sudoku</a>
-            <a href="ueber-mich.html">Über mich</a>
-            <a href="kontakt.html">Kontakt</a>
+            <ul>
+                <li><a href="index.html">SUDOKU</a></li>
+                <li><a href="ueber-mich.html">ÜBER MICH</a></li>
+                <li><a href="kontakt.html">KONTAKT</a></li>
+            </ul>
         </nav>
 
-        <!-- Dekoratives Sudoku -->
+        <!-- SUDOKU BILD -->
+        <div class="hero-art">
+            <img class="sudoku-light"
+                 src="images/sudoku-light.svg"
+                 alt="Sudoku">
 
-        <div class="hero-art board"
-             id="preview"
-             aria-hidden="true">
+            <img class="sudoku-dark"
+                 src="images/sudoku-dark.svg"
+                 alt="Sudoku">
         </div>
 
+        <!-- TITEL -->
         <h1 class="hero-title">SUDOKU</h1>
 
     </div>
 </header>
 
-<!-- Hauptinhalt -->
+
+
+<!-- HAUPTINHALT -->
 
 <main>
 
+    <!-- TEXT SUDOKU -->
     <section class="intro">
         <div class="wrap intro-inner">
 
-            <div class="copy">
+            <div class="text">
 
                 <h2>
                     Eine Regel.<br>
@@ -65,18 +78,21 @@
 
             </div>
 
+            <!-- TITEL -->
             <h2 class="turn">YOUR TURN!</h2>
 
         </div>
     </section>
 
-    <!-- Interaktives Sudoku -->
+    <!-- INTERAKTIVES SUDOKU -->
 
     <section class="game">
         <div class="game-inner">
 
+            <!-- SPIELBRETT -->
             <div id="board" class="board"></div>
 
+            <!-- NUMMERN -->
             <div id="numbers">
                 <button type="button" data-number="1">1</button>
                 <button type="button" data-number="2">2</button>
@@ -88,6 +104,7 @@
                 <button type="button" data-number="8">8</button>
                 <button type="button" data-number="9">9</button>
 
+                <!-- RADIERGUMMI -->
                 <button type="button" id="eraser"
                         aria-label="Zahl löschen">
                     <svg width="30" height="30"
@@ -107,21 +124,27 @@
 
 </main>
 
-<!-- Footer -->
+
+
+<!-- FOOTER -->
 
 <footer>
     <div class="footer-inner">
 
-        <span>© 2026 Nika Arnold · IM1 · FHGR</span>
+        <!-- COPY RIGHT -->
+        <span>© 2026 NIKA ARNOLD · IM1 · FHGR</span>
 
         <div class="footer-links">
 
+            <!-- LIGHT / DARK -->
             <button id="toggle-theme" type="button">
-                Light / Dark
+                LIGHT / DARK
             </button>
 
-            <a href="impressum.html">Impressum</a>
+            <!-- IMPRESSUM -->
+            <a href="impressum.html">IMPRESSUM</a>
 
+            <!-- PFEIL NACH OBEN -->
             <a class="back-to-top"
                href="#top"
                aria-label="Nach oben">
